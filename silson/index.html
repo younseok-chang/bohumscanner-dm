@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 실손 세대 확인표 · 보험스캐너</title>
+<style>@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(/fonts/P400.woff2) format('woff2')}@font-face{font-family:Paperlogy;font-weight:500;font-display:swap;src:url(/fonts/P500.woff2) format('woff2')}@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(/fonts/P600.woff2) format('woff2')}@font-face{font-family:Paperlogy;font-weight:700;font-display:swap;src:url(/fonts/P700.woff2) format('woff2')}@font-face{font-family:Paperlogy;font-weight:900;font-display:swap;src:url(/fonts/P700.woff2) format('woff2')}</style>
+<style>
+/* 실손 세대 확인표 — 네이비·청록, Paperlogy, 모바일 한 칼럼 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0B1222);--soft:light-dark(#F2F6F8,#14203A);--tl-bg:light-dark(#E3F5F2,#0F2C33);--ink:light-dark(#111827,#E8EDF5);--sub:light-dark(#5B6475,#9AA8BF);--line:light-dark(#E3E8EF,#233455);--nv:#0E1B33;--tl:light-dark(#0E9F92,#2DD4BF);--red:light-dark(#D92D20,#FF8A80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Paperlogy,system-ui,sans-serif;word-break:keep-all;overflow-x:clip;padding-bottom:140px}
+.w{max-width:640px;margin:0 auto;padding:0 20px}
+h2{font-weight:900;font-size:clamp(26px,6.4vw,34px);line-height:1.25;letter-spacing:-.03em;margin:8px 0 14px;text-wrap:balance}
+.lab{color:var(--tl);font-weight:700;font-size:15px}
+.hl{background:linear-gradient(transparent 60%,rgba(45,212,191,.38) 60%)}
+.sec{padding:44px 0;border-top:8px solid var(--soft)}
+.src{font-size:13px;color:var(--sub);margin-top:14px}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+.call{background:var(--tl-bg);border-radius:16px;padding:16px 18px;font-weight:700;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>.top{position:sticky;top:0;z-index:5;background:var(--nv);color:#fff}.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}.tel{color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;text-decoration:none}</style>
+<header class="top"><div class="w"><div class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="20" width="44" height="10" fill="#2DD4BF" opacity="0.18"></rect><path d="M4 18V4H18M46 4H60V18M60 46V60H46M18 60H4V46" fill="none" stroke="#FFFFFF" stroke-width="5"></path><rect x="0" y="30" width="64" height="4.5" fill="#2DD4BF"></rect></svg>보험스캐너</div><a class="tel" href="tel:01056422136">전화 문의 010-5642-2136</a></div></header>
+
+<style>.hero{background:var(--nv);color:#fff;padding:34px 0 30px}.pill{display:inline-block;border:1.5px solid #fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}.hero h1{font-weight:900;font-size:clamp(30px,8vw,44px);line-height:1.18;letter-spacing:-.04em;margin:14px 0 10px}.hero h1 em{font-style:normal;color:#2DD4BF}.hero p{color:#C9D3E3;margin:0}
+.yr{margin-top:20px;background:rgba(255,255,255,.08);border-radius:16px;padding:16px}.yr label{font-size:14px;color:#C9D3E3}.yr .row{display:flex;gap:8px;margin-top:8px}.yr select{flex:1;font:inherit;font-size:17px;padding:10px;border-radius:10px;border:0}.yr output{display:block;margin-top:12px;font-weight:700;font-size:18px}.yr output em{font-style:normal;color:#2DD4BF}</style>
+<section class="hero"><div class="w">
+<span class="pill">요청하신 자료 · 내 실손 세대 확인표</span>
+<h1>로봇수술,<br><em>실손에서 얼마 나올까?</em></h1>
+<p>같은 수술이라도 실손을 언제 가입했는지에 따라 본인부담과 재가입 주기가 달라요.</p>
+<div class="yr"><label for="y">내 실손 계약일(증권 첫 장)을 골라 보세요</label>
+<div class="row"><select id="y"></select><select id="m"></select></div>
+<output id="out" aria-live="polite">가입 연월을 고르면 세대가 나와요.</output></div>
+</div></section>
+
+<style>.gt{width:100%;border-collapse:collapse;font-size:15px}.gt th{background:var(--nv);color:#fff;padding:10px 8px;text-align:left;font-weight:700}.gt td{border-bottom:1px solid var(--line);padding:11px 8px;vertical-align:top}.gt td small{display:block;color:var(--sub);font-size:13px}.gt .n{text-align:right;white-space:nowrap}.gt .r5 td{color:var(--red)}.gt tr.on td{background:var(--tl-bg)}</style>
+<section class="sec" style="border-top:0"><div class="w">
+<div class="lab">가정 예시 · 자궁근종 로봇수술, 입원, 비급여 1,500만 원</div>
+<h2>세대별 <span class="hl">본인부담 · 재가입 주기</span></h2>
+<table class="gt" id="gt"><tr><th>세대 · 가입 시기</th><th class=n>비급여 보장</th><th class=n>본인부담</th><th class=n>재가입</th></tr><tr><td><b>1세대</b><small>~09년 7월</small></td><td class=n>100%</td><td class=n>0원</td><td class=n>없음</td></tr><tr><td><b>2세대</b><small>09년 8월~13년 3월</small></td><td class=n>90%</td><td class=n>150만 원</td><td class=n>없음</td></tr><tr><td><b>2세대</b><small>13년 4월~15년 8월</small></td><td class=n>90%</td><td class=n>150만 원</td><td class=n>15년</td></tr><tr><td><b>2세대</b><small>15년 9월~17년 3월</small></td><td class=n>80%</td><td class=n>300만 원</td><td class=n>15년</td></tr><tr><td><b>3세대</b><small>17년 4월~21년 6월</small></td><td class=n>80%</td><td class=n>300만 원</td><td class=n>15년</td></tr><tr><td><b>4세대</b><small>21년 7월~26년 4월</small></td><td class=n>70%</td><td class=n>450만 원</td><td class=n>5년</td></tr><tr class=r5><td><b>5세대</b><small>26년 5월~</small></td><td class=n>50%</td><td class=n>750만 원</td><td class=n>—</td></tr></table>
+<p class="note">※ 이해를 돕기 위한 가정 예시이며, 보장 비율은 상품·선택 유형에 따라 다를 수 있어요. 5세대는 비중증 비급여 기준이며 병·의원 입원은 회당 300만 원 한도가 있어요.</p>
+<p class="src">출처 : 금융위원회, 2026.5.6. 보도자료 (5세대 비중증 비급여 기준)</p>
+</div></section>
+
+<style>.ck{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}.ck label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:16px;padding:16px;cursor:pointer}.ck input{width:24px;height:24px;margin:2px 0 0;accent-color:#0E9F92}.ck b{display:block}.ck span{color:var(--sub);font-size:15px}.ck label:has(input:checked){background:var(--tl-bg);box-shadow:inset 0 0 0 2px var(--tl)}
+.res{margin-top:14px;border-radius:16px;padding:16px 18px;background:var(--nv);color:#fff;font-weight:700}.res em{font-style:normal;color:#2DD4BF;font-size:22px}</style>
+<section class="sec" id="check"><div class="w">
+<div class="lab">내 실손 · 수술비 점검</div>
+<h2>증권·약관에서 <span class="hl">확인한 항목</span>에 체크해 보세요</h2>
+<ul class="ck" id="ck">
+<li><label><input type="checkbox"><div><b>가입 연월</b><span>증권 첫 장의 계약일로 몇 세대인지</span></div></label></li>
+<li><label><input type="checkbox"><div><b>비급여 보장 비율</b><span>약관 ‘보상하는 사항’에서 90%·80%·70% 중 어디인지</span></div></label></li>
+<li><label><input type="checkbox"><div><b>재가입 주기</b><span>약관 ‘재가입’ 조항 — 15년·5년·없음</span></div></label></li>
+<li><label><input type="checkbox"><div><b>입원·통원 한도</b><span>입원 한도와 통원 회당(일당) 한도</span></div></label></li>
+<li><label><input type="checkbox"><div><b>수술비 특약</b><span>질병수술비·N대 질병수술비·1~5종 수술비가 실손과 따로 있는지</span></div></label></li>
+<li><label><input type="checkbox"><div><b>갱신형 여부</b><span>특약 이름의 ‘갱신형’ 표기와 만기</span></div></label></li></ul>
+<div class="res" id="res" aria-live="polite">6가지 중 <em>0</em>개 확인했어요. 못 찾은 항목은 가입내역만 알려주시면 같이 찾아 드려요.</div>
+<p class="note">※ 보험사 및 상품별로 상이할 수 있으므로, 관련한 세부사항은 반드시 해당 약관을 참조바랍니다.</p>
+</div></section>
+
+<style>.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two div{border-radius:16px;padding:16px;border:2px solid var(--nv)}.two .x{border-color:var(--red)}.two strong{display:block;font-size:24px;font-weight:900;margin-top:6px}.two .x strong{color:var(--red)}.two small{color:var(--sub);font-size:13px}</style>
+<section class="sec"><div class="w">
+<div class="lab">입원했는데 통원 한도로?</div>
+<h2>입원 필요성에 따라 <span class="hl">보험금이 갈려요</span></h2>
+<p style="margin:0 0 12px">예시 · 백내장 수술비 1천만 원</p>
+<div class="two"><div><b>입원 필요성 인정</b><small>입원의료비 80~90%</small><strong>8~9백만 원</strong></div><div class="x"><b>입원 필요성 불인정</b><small>통원의료비 한도 내</small><strong>20~30만 원</strong></div></div>
+<div class="call">실손은 상황에 따라 받는 금액이 달라져요. 수술비 특약은 입원·통원, 급여·비급여 구분 없이 정해진 금액을 받는 구조라 함께 확인해 보세요.</div>
+<p class="src">출처 : 금융감독원, 2025.03.11. 보도자료 「최근 판례로 알아보는 실손보험 등 관련 소비자 유의사항」</p>
+</div></section>
+<style>.cta{background:var(--nv);color:#fff;border-radius:24px;padding:28px 22px}.cta h2{color:#fff}.cta p{color:#C9D3E3;margin:0 0 6px}.cta .btns{display:grid;gap:10px;margin-top:18px}.kk{background:#FEE500;color:#191919}.ph{background:#0E9F92;color:#fff}.sm{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}.howto{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}</style>
+<section class="sec"><div class="w"><div class="cta">
+<div class="lab" style="color:#2DD4BF">내 실손 · 수술비 점검</div>
+<h2>내 실손은 몇 세대일까요?</h2>
+<p>가입내역만 알려주시면 실손 세대와 수술비 특약을 같이 짚어 드려요.</p>
+<div class="howto">카톡으로 <b>“실손”</b>과 가입한 보험사·상품명을 보내 주세요.</div>
+<div class="btns">
+<a class="btn kk" href="https://open.kakao.com/o/sBnBCKDh">💬 카카오톡 1:1 상담</a>
+<a class="btn ph" href="tel:01056422136">전화 상담 010-5642-2136</a>
+<a class="btn sm" href="sms:01056422136">문자 보내기</a></div>
+</div></div></section>
+
+<style>footer{background:var(--soft);padding:30px 0 40px;font-size:13px;color:var(--sub)}footer .r{color:var(--tl);font-weight:700}footer p{margin:6px 0}</style>
+<footer><div class="w">
+<p class="r">본 내용은 모집종사자 개인의 의견이며, 계약체결에 따른 이익 또는 손실은 보험계약자 및 피보험자에게 귀속됩니다.</p>
+<p>보험회사 상품별, 성별, 연령, 직업 등에 따라 가입가능한 담보와 가입금액, 보험료 등은 달라질 수 있습니다. 가입 전 상품설명서와 약관을 반드시 확인하세요.</p>
+<p><b>[보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 경우]</b><br>1. 질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다.<br>2. 가입 상품에 따라 새로운 면책기간 적용 및 보장 제한 등 기타 불이익이 발생할 수 있습니다.<br>3. 보험사 및 상품별로 상이할 수 있으므로, 관련한 세부사항은 반드시 해당 약관을 참조바랍니다.</p>
+<p>프라임에셋 보험대리점 (등록번호 2009058101) · 보험설계사 장윤석 (협회 등록번호 20170991010003)</p>
+<p>ⓒ 보험스캐너 · 카카오톡 open.kakao.com/o/sBnBCKDh · 전화·문자 010-5642-2136</p>
+</div></footer>
+
+<style>.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left)) calc(64px + env(safe-area-inset-bottom))}.dock .w{display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:0}</style>
+<nav class="dock"><div class="w"><a class="btn kk" href="https://open.kakao.com/o/sBnBCKDh">💬 카톡 상담</a><a class="btn ph" href="tel:01056422136">전화</a></div></nav>
+<script>{const ck=document.getElementById('ck'),res=document.getElementById('res');
+const up=()=>{const n=ck.querySelectorAll('input:checked').length;res.innerHTML=n===6?'6가지 모두 확인했어요. 비교가 필요하면 가입내역만 알려주세요.':'6가지 중 <em>'+n+'</em>개 확인했어요. 못 찾은 항목은 가입내역만 알려주시면 같이 찾아 드려요.'};
+ck.addEventListener('change',up);
+const Y=document.getElementById('y'),M=document.getElementById('m'),O=document.getElementById('out'),rows=[...document.querySelectorAll('#gt tr')].slice(1);
+Y.innerHTML='<option value="">연도</option>'+Array.from({length:2026-1999+1},(_,i)=>2026-i).map(y=>`<option>${y}</option>`).join('');
+M.innerHTML='<option value="">월</option>'+Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('');
+const R=[[200907,0,'1세대'],[201303,1,'2세대'],[201508,2,'2세대'],[201703,3,'2세대'],[202106,4,'3세대'],[202604,5,'4세대'],[999999,6,'5세대']];
+const go=()=>{rows.forEach(r=>r.classList.remove('on'));if(!Y.value||!M.value){O.textContent='가입 연월을 고르면 세대가 나와요.';return}
+const v=+Y.value*100+ +M.value;const f=R.find(x=>v<=x[0]);rows[f[1]].classList.add('on');
+const c=rows[f[1]].children;O.innerHTML='내 실손은 <em>'+f[2]+'</em> · 본인부담(예시) '+c[2].textContent+' · 재가입 '+c[3].textContent};
+Y.addEventListener('change',go);M.addEventListener('change',go);}</script>
+</body></html>
